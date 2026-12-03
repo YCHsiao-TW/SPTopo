@@ -86,6 +86,11 @@ export function interiorBoundaries(features){
  for(const f of features){const polygons=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;for(const polygon of polygons)for(const ring of polygon)for(let i=1;i<ring.length;i++){const a=ring[i-1],b=ring[i],ka=key(a),kb=key(b),id=ka<kb?ka+'|'+kb:kb+'|'+ka;const prior=segments.get(id);if(prior)prior.count++;else segments.set(id,{count:1,line:[a,b]});}}
  return {type:'MultiLineString',coordinates:[...segments.values()].filter(s=>s.count>1).map(s=>s.line)};
 }
+function svg11Paint(part){
+ return part.replace(/<(?:path|circle|rect|text|ellipse|polygon|polyline|line)\b[^>]*>/g, tag =>
+  tag.replace(/ (fill|stroke)="#([0-9a-f]{6})([0-9a-f]{2})"/gi,
+   (_, attr, rgb, alpha) => ` ${attr}="#${rgb}" ${attr}-opacity="${parseInt(alpha,16)/255}"`));
+}
 class Painter{
  constructor(ctx,svg=false){this.ctx=ctx;this.parts=svg?[]:null;this.faces=svg?new Set():null;this.commands=null;this.recordMeta={};}
  record(type,values){if(this.commands)this.commands.push({type,...this.recordMeta,...values});}
@@ -274,7 +279,7 @@ export class MapRenderer{
   paint.recordMeta={layer:'demo',clip:false};
   if(state.demo)paint.text(tx('demoMap',{},language),p.x,figure.height-21-attributionHeight(s),{size:9,color:'#9a937c'});
   drawMapAttribution(paint,figure,s);
-  if(svg){const parts=paint.parts;return {canvas,svg:`<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" width="${figure.widthCm}cm" height="${figure.heightCm}cm" viewBox="0 0 ${figure.width} ${figure.height}"><metadata>${escapeXML(mapSource(state))}; Demo data: ${state.demo}; coordinates merged to ${s.digits} decimal places; mode=${s.pieMode}; markerShapes=${escapeXML(JSON.stringify(state.shapes||{}))}; legendEdits=${escapeXML(JSON.stringify(state.legendEdits||{}))}; displayNames=${escapeXML(JSON.stringify(state.displayNames||{}))}.</metadata><defs>${paint.fontStyles()}<clipPath id="plot"><rect x="${domain.x}" y="${domain.y}" width="${domain.w}" height="${domain.h}"/></clipPath></defs>${parts.join('')}</svg>`};}
+  if(svg){const parts=paint.parts;return {canvas,svg:`<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" width="${figure.widthCm}cm" height="${figure.heightCm}cm" viewBox="0 0 ${figure.width} ${figure.height}"><metadata>${escapeXML(mapSource(state))}; Demo data: ${state.demo}; coordinates merged to ${s.digits} decimal places; mode=${s.pieMode}; markerShapes=${escapeXML(JSON.stringify(state.shapes||{}))}; legendEdits=${escapeXML(JSON.stringify(state.legendEdits||{}))}; displayNames=${escapeXML(JSON.stringify(state.displayNames||{}))}.</metadata><defs>${paint.fontStyles()}<clipPath id="plot"><rect x="${domain.x}" y="${domain.y}" width="${domain.w}" height="${domain.h}"/></clipPath></defs>${parts.map(svg11Paint).join('')}</svg>`};}
   return {canvas,...(rBundle?{recipe:{basemap,commands:paint.commands}}:{})};
  }
  drawLandContours(paint,state,p,point,features){
