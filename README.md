@@ -1,6 +1,56 @@
-# SPTopo
+# SPTopo — Biodiversity occurrence mapping and topographic visualization
 
-Browser-based mapping of biological occurrence records worldwide. SPTopo runs as a static site with HTML, CSS and JavaScript. CSV records stay in browser memory.
+[![Preprint DOI](https://img.shields.io/badge/Preprint-10.3897%2Farphapreprints.e226149-blue)](https://doi.org/10.3897/arphapreprints.e226149)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+**SPTopo is a free, open-source, browser-based mapping application for visualizing biodiversity occurrence records and preparing publication-ready species distribution maps with topographic context.** It is designed for taxonomists, systematists, biogeographers, ecologists, conservation researchers, students and other users who need accessible and reproducible mapping workflows without installing desktop GIS software.
+
+SPTopo runs as a static HTML, CSS and JavaScript application. Imported CSV records are processed in browser memory rather than uploaded to a processing server. Online basemaps and elevation sampling may request geographic tiles from external data providers.
+
+**[Launch SPTopo](https://ychsiao-tw.github.io/SPTopo/) · [Read the preprint](https://doi.org/10.3897/arphapreprints.e226149) · [Report an issue](https://github.com/YCHsiao-TW/SPTopo/issues)**
+
+## Key features
+
+- **Biodiversity occurrence data:** import UTF-8 CSV files with WGS84 coordinates, map columns, review invalid rows, and filter records by taxon and geographic view.
+- **Topographic and biogeographic maps:** combine global and regional terrain, hillshade, administrative boundaries, coastlines, freshwater, bathymetry, contour lines and optional OpenStreetMap streets.
+- **Scientific cartography:** customize taxon colors, marker shapes, co-occurrence pie symbols, legends, map extent, projection and page layout.
+- **Figure preparation:** export PNG, SVG or PDF maps; SVG retains vector elements where supported, while terrain remains raster and PDF embeds a raster image.
+- **Reproducible research:** download an editable R map bundle with selected occurrence records, styles, configuration, scripts and geographic assets. Reproduce the selected view and refine the figure locally, with export-specific limitations documented in the bundle.
+- **Project management:** save complete projects or settings for subsequent editing, and use multilingual interface controls.
+- **Elevation visualization:** explore observed or explicitly sampled DEM elevations for selected taxa and export summaries and charts.
+
+## Scientific scope and limitations
+
+SPTopo supports descriptive visualization of recorded occurrences, exploratory biogeographic mapping and preparation of scientific figures. It is not a species distribution model (SDM), ecological niche model (ENM), or coordinate-uncertainty correction tool. Occurrence maps show supplied observations, not estimated geographic ranges, habitat suitability, or absence. Users remain responsible for checking taxonomic identifications, coordinate quality, sampling bias, data coverage and source attribution. The archived research release and the evolving repository may differ; record the software version or commit used for reproducibility.
+
+## Citation
+
+If SPTopo contributes to your research, please cite the preprint and identify the specific software release or commit used. The article is a preprint, not a peer-reviewed journal publication.
+
+Hsiao, Y.-C., & Hu, F.-S. (2026). SPTopo: A browser-based web application for visualizing biodiversity occurrence data for everyone. *ARPHA Preprints*, 7, e226149. [https://doi.org/10.3897/arphapreprints.e226149](https://doi.org/10.3897/arphapreprints.e226149).
+
+```bibtex
+@article{HsiaoHu2026SPTopo,
+  author  = {Hsiao, Yu-Chun and Hu, Fang-Shuo},
+  title   = {{SPTopo}: A browser-based web application for visualizing biodiversity occurrence data for everyone},
+  journal = {ARPHA Preprints},
+  year    = {2026},
+  volume  = {7},
+  pages   = {e226149},
+  doi     = {10.3897/arphapreprints.e226149},
+  url     = {https://doi.org/10.3897/arphapreprints.e226149},
+  note    = {Preprint}
+}
+```
+
+See [CITATION.cff](CITATION.cff) for software citation metadata and [GitHub releases](https://github.com/YCHsiao-TW/SPTopo/releases) for available release information. Cite the underlying occurrence and geospatial datasets separately where appropriate.
+
+## Authors
+
+- [Yu-Chun Hsiao](https://orcid.org/0009-0006-1635-119X) — Department of Life Sciences, National Chung Hsing University.
+- [Fang-Shuo Hu](https://orcid.org/0000-0003-1269-8904) — Natural History Museum Denmark, University of Copenhagen.
+
+**Keywords:** biodiversity informatics; taxonomy; occurrence records; distribution maps; topography; research software; biogeography; species occurrence mapping; scientific cartography; reproducible research; R.
 
 ## Use SPTopo online
 
