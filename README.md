@@ -125,6 +125,14 @@ SPTopo combines geographic data from established public sources. The research re
 
 SPTopo is a descriptive occurrence-mapping and figure-preparation tool, not a species distribution model (SDM) or ecological niche model (ENM). It does not infer species ranges, habitat suitability, true absences, or correct uncertainty in occurrence coordinates. Users are responsible for data quality, taxonomic identification, and interpretation of geographic sampling gaps. Geographic datasets have resolution and coverage limitations, and larger export images do not increase the accuracy of underlying measurements. Online basemap services are subject to provider availability and usage policies.
 
+## Repository layout
+
+- [dist/](dist/) contains the browser application and bundled map data.
+- [scripts/](scripts/) contains data preparation tools. Running them can replace bundled assets.
+- [docs/](docs/) contains example maps, R validation notes and [historical test notes](docs/WORLD_TESTING.md).
+- [tests/](tests/) contains automated checks.
+- [reports/](reports/) contains validation reports.
+
 ## Local development and testing
 
 The web application is platform-independent. To serve the existing `dist` directory locally, run from the repository root:

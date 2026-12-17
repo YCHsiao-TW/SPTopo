@@ -1,5 +1,5 @@
 import fs from 'node:fs/promises';
-const assets=new URL('./dist/assets/',import.meta.url);
+const assets=new URL('../dist/assets/',import.meta.url);
 const keys=['1/0/0','1/1/0','1/0/1','1/1/1'];
 await Promise.all(keys.map(async key=>{
  const response=await fetch(`https://elevation-tiles-prod.s3.amazonaws.com/terrarium/${key}.png`,{signal:AbortSignal.timeout(20000)});

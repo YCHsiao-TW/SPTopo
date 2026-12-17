@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,math,urllib.request,concurrent.futures
-root=Path(__file__).parent/'dist/assets'
+root=Path(__file__).resolve().parents[1]/'dist/assets'
 def tile(lon,lat,z):return int((lon+180)/360*2**z),int((1-math.asinh(math.tan(math.radians(lat)))/math.pi)/2*2**z)
 tasks=set()
 # Refresh the bundled z8 regional elevation cache.

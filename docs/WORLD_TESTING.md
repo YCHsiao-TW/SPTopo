@@ -1,4 +1,6 @@
-# WorldBioTopoMaps test site
+# Historical test notes for WorldBioTopoMaps
+
+These notes describe an earlier SPTopo test environment. Paths and validation results refer to that snapshot.
 
 URL: https://world-biotopo-yc.yuchunhsiao1001.chatgpt.site
 Source: `/workspace/sites/world-biotopo-yc`

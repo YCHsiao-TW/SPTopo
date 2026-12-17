@@ -16,7 +16,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument('--data-dir', type=Path, required=True)
 args = parser.parse_args()
 args.data_dir.mkdir(parents=True, exist_ok=True)
-root = Path(__file__).parent / 'dist' / 'assets'
+root = Path(__file__).resolve().parents[1] / 'dist' / 'assets'
 sources = {
     'ne_10m_admin_1_states_provinces_lines': ('5.1.0', '86acd56ce6c0e47f5fa79725591533b5766f26d6ed1437b086f2b8d4028fe456'),
     'ne_10m_admin_1_states_provinces': ('5.1.1', 'efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05'),
