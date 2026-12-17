@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 
-<html lang="zh-Hant"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#244c3e" name="theme-color"/><link href="./assets/favicon.svg" rel="icon" type="image/svg+xml"/><link href="./style.css?r=seo-2" rel="stylesheet"/>
-<title>SPTopo – Free Biodiversity &amp; Species Occurrence Mapping Tool</title>
-<meta name="description" content="Create scientific species occurrence maps online with SPTopo, a free, open-source mapping tool featuring topography, bathymetry, elevation analysis and reproducible R workflows.">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#244c3e" name="theme-color"/><link href="./assets/favicon.svg" rel="icon" type="image/svg+xml"/><link href="./style.css?r=seo-2" rel="stylesheet"/>
+<title>SPTopo – Free Species Distribution Mapping Tool</title>
+<meta name="description" content="Create species occurrence maps from CSV coordinates with global terrain and ocean depth. Export PNG, SVG or PDF maps and reproducible R scripts with SPTopo.">
 <link rel="canonical" href="https://ychsiao-tw.github.io/SPTopo/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SPTopo">
-<meta property="og:title" content="SPTopo – Free Biodiversity &amp; Species Occurrence Mapping Tool">
-<meta property="og:description" content="Create scientific species occurrence maps online with SPTopo, a free, open-source mapping tool featuring topography, bathymetry, elevation analysis and reproducible R workflows.">
+<meta property="og:title" content="SPTopo – Free Species Distribution Mapping Tool">
+<meta property="og:description" content="Create species occurrence maps from CSV coordinates with global terrain and ocean depth. Export PNG, SVG or PDF maps and reproducible R scripts with SPTopo.">
 <meta property="og:url" content="https://ychsiao-tw.github.io/SPTopo/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{
@@ -63,9 +63,10 @@
   }
 }</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://ychsiao-tw.github.io/SPTopo/#website","name":"SPTopo","url":"https://ychsiao-tw.github.io/SPTopo/"}</script>
+<script type="importmap">{"imports":{"./i18n.mjs":"./i18n.mjs?r=seo2-en"}}</script>
 </head>
 <body>
-<header class="topbar"><div class="brand-group"><a aria-label="SPTopo 首頁" class="brand" href="./"><svg aria-hidden="true" viewBox="0 0 40 40"><rect fill="#244c3e" height="40" rx="11" width="40"></rect><circle cx="20" cy="20" fill="none" r="13" stroke="#edf3df" stroke-width="1.5"></circle><ellipse cx="20" cy="20" fill="none" rx="6" ry="13" stroke="#c7d1ae" stroke-width="1.1"></ellipse><path d="M7 20h26M10 12c6 4 14 4 20 0M10 28c6-4 14-4 20 0" fill="none" stroke="#c7d1ae" stroke-width="1.1"></path><circle cx="27" cy="12" fill="#e5b85c" r="2.6"></circle></svg><h1 class="brand-title">SPTopo<small>全球生物地形地圖</small></h1></a></div><div class="header-end"><label class="language-control" dir="ltr" for="languageSelect"><span id="languageLabel" data-user-content lang="en">🌐 Language</span><select id="languageSelect" aria-labelledby="languageLabel" dir="ltr"><option value="zh-Hant">繁體中文</option><option value="zh-Hans">简体中文</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="hi">हिन्दी</option></select></label><button aria-label="Switch to English" aria-pressed="false" class="quiet language-switch" hidden="" id="languageBtn" title="English" type="button">EN</button><button class="quiet" id="infoBtn">使用說明與引用</button><button class="primary" id="topExport">匯出地圖 <span aria-hidden="true">↗</span></button></div></header>
+<header class="topbar"><div class="brand-group"><a aria-label="SPTopo 首頁" class="brand" href="./"><svg aria-hidden="true" viewBox="0 0 40 40"><rect fill="#244c3e" height="40" rx="11" width="40"></rect><circle cx="20" cy="20" fill="none" r="13" stroke="#edf3df" stroke-width="1.5"></circle><ellipse cx="20" cy="20" fill="none" rx="6" ry="13" stroke="#c7d1ae" stroke-width="1.1"></ellipse><path d="M7 20h26M10 12c6 4 14 4 20 0M10 28c6-4 14-4 20 0" fill="none" stroke="#c7d1ae" stroke-width="1.1"></path><circle cx="27" cy="12" fill="#e5b85c" r="2.6"></circle></svg><h1 class="brand-title">SPTopo<small>全球生物地形地圖</small></h1></a></div><div class="header-end"><label class="language-control" dir="ltr" for="languageSelect"><span id="languageLabel" data-user-content lang="en">🌐 Language</span><select id="languageSelect" aria-labelledby="languageLabel" dir="ltr"><option value="zh-Hant">繁體中文</option><option value="zh-Hans">简体中文</option><option value="en" selected>English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="hi">हिन्दी</option></select></label><button aria-label="Switch to English" aria-pressed="false" class="quiet language-switch" hidden="" id="languageBtn" title="English" type="button">EN</button><button class="quiet" id="infoBtn">使用說明與引用</button><button class="primary" id="topExport">匯出地圖 <span aria-hidden="true">↗</span></button></div></header>
 <main class="workspace">
 <aside aria-label="地圖設定" class="sidebar">
 <nav aria-label="設定分類" class="tabs"><button aria-selected="true" class="active" data-panel="data">01 資料</button><button aria-selected="false" data-panel="style">02 樣式</button><button aria-selected="false" data-panel="export">03 輸出</button></nav>

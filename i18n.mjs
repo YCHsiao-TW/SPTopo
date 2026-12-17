@@ -334,11 +334,20 @@ export const MESSAGES={...WORKFLOW_MESSAGES,
  legendSpecies:['物種','Species'],legendGroups:['分群','Groups'],
  groups:['物種／分群','Groups'],elevation:['海拔（m）','Elevation (m)'],demoMap:['示範資料 · 非真實採集紀錄','DEMO DATA · NOT OCCURRENCE RECORDS']
 };
-const STORAGE_KEY='WorldBioTopoMaps.language';
-export const normalizeLanguage=value=>Object.hasOwn(LANGUAGES,value)?value:'zh-Hant';
+const STORAGE_KEY='SPTopo.languagePreference';
+export const normalizeLanguage=value=>Object.hasOwn(LANGUAGES,value)?value:'en';
 const localize=(text,lang)=>{if(lang==='zh-Hans')return ZH_HANS[text]??text;const key=text.trim(),value=LOCALE_TEXT[lang]?.[key];return value===undefined?text:text.replace(key,value);};
-export function readLanguage(storage){try{return normalizeLanguage((storage??globalThis.localStorage)?.getItem(STORAGE_KEY));}catch{return 'zh-Hant';}}
-let language='zh-Hant';
+export function readLanguage(storage){
+ try{
+  const prefs=storage??globalThis.localStorage;
+  const chosen=prefs?.getItem(STORAGE_KEY);
+  if(chosen!=null)return normalizeLanguage(chosen);
+  // Earlier versions automatically saved Traditional Chinese on first load.
+  const legacy=prefs?.getItem('WorldBioTopoMaps.language');
+  return legacy==='zh-Hant'?'en':normalizeLanguage(legacy);
+ }catch{return 'en';}
+}
+let language='en';
 export const getLanguage=()=>language;
 export function setLanguage(value,storage){language=normalizeLanguage(value);try{(storage??globalThis.localStorage)?.setItem(STORAGE_KEY,language);}catch{}return language;}
 export function tx(key,values={},lang=language){const pair=MESSAGES[key];if(!pair)throw Error('Unknown translation key: '+key);return (lang==='zh-Hant'?pair[0]:lang==='zh-Hans'?localize(pair[0],lang):localize(pair[1],lang)).replace(/\{(\w+)\}/g,(_,name)=>String(values[name]??''));}
@@ -356,5 +365,5 @@ export function applyLanguage(root=document){
  const walker=doc.createTreeWalker(root.body||root,4);let node;
  while((node=walker.nextNode())){if(node.parentElement?.closest(ignored))continue;const raw=originalText.get(node)??node.nodeValue,trim=raw.trim();if(!originalText.has(node))originalText.set(node,raw);if(Object.hasOwn(TEXT,trim)||Object.hasOwn(STATIC_COPY,trim))node.nodeValue=raw.replace(trim,t(trim));}
  for(const el of root.querySelectorAll('[aria-label],[title],[placeholder]')){if(el.closest(ignored)&&!['languageSelect','analysisPlot'].includes(el.id))continue;let attrs=originalAttrs.get(el);if(!attrs){attrs={};for(const key of ['aria-label','title','placeholder'])if(el.hasAttribute(key))attrs[key]=el.getAttribute(key);originalAttrs.set(el,attrs);}for(const [key,value] of Object.entries(attrs))el.setAttribute(key,t(value));}
- doc.title=language==='zh-Hant'?'SPTopo｜生物多樣性與物種分布製圖 · Biodiversity Occurrence Mapping':language==='en'?'SPTopo – Free Biodiversity Occurrence Mapping Tool':t('SPTopo｜全球互動製圖')+' · Biodiversity Occurrence Mapping';const description=doc.querySelector('meta[name=description]');if(description)description.content=language==='zh-Hant'?'免費的全球生物地形製圖工具。 Create species occurrence maps with topography, bathymetry, elevation summaries and reproducible R scripts.':language==='en'?'Create species occurrence maps with topography, bathymetry, elevation summaries and reproducible R scripts. Free and open-source.':t('上傳 CSV，製作全球地形與物種分布圖，支援共域圓餅及 PNG、SVG、PDF 匯出。')+' Biodiversity occurrence mapping and reproducible R scripts.';const select=doc.getElementById('languageSelect');if(select)select.value=language;const button=doc.getElementById('languageBtn');if(button){button.textContent=language==='en'?'中文':'EN';button.setAttribute('aria-label',language==='en'?'切換為繁體中文':'Switch to English');button.title=language==='en'?'繁體中文':'English';button.setAttribute('aria-pressed',String(language==='en'));}
+ doc.title=language==='zh-Hant'?'SPTopo｜生物多樣性與物種分布製圖 · Biodiversity Occurrence Mapping':language==='en'?'SPTopo – Free Species Distribution Mapping Tool':t('SPTopo｜全球互動製圖')+' · Biodiversity Occurrence Mapping';const description=doc.querySelector('meta[name=description]');if(description)description.content=language==='zh-Hant'?'免費的全球生物地形製圖工具。 Create species occurrence maps with topography, bathymetry, elevation summaries and reproducible R scripts.':language==='en'?'Create species occurrence maps from CSV coordinates with global terrain and ocean depth. Export PNG, SVG or PDF maps and reproducible R scripts with SPTopo.':t('上傳 CSV，製作全球地形與物種分布圖，支援共域圓餅及 PNG、SVG、PDF 匯出。')+' Biodiversity occurrence mapping and reproducible R scripts.';const select=doc.getElementById('languageSelect');if(select)select.value=language;const button=doc.getElementById('languageBtn');if(button){button.textContent=language==='en'?'中文':'EN';button.setAttribute('aria-label',language==='en'?'切換為繁體中文':'Switch to English');button.title=language==='en'?'繁體中文':'English';button.setAttribute('aria-pressed',String(language==='en'));}
 }
