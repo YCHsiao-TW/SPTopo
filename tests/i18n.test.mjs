@@ -20,13 +20,13 @@ const nodes=[node(' 使用說明 '),node('畫面比例'),node('物種／分群',
 const attrs={'aria-label':'地圖設定',placeholder:'留空使用預設標題'};const element={closest:()=>null,hasAttribute:k=>k in attrs,getAttribute:k=>attrs[k],setAttribute:(k,v)=>attrs[k]=v};
 const button={textContent:'EN',setAttribute(){}},meta={content:''};
 const doc={documentElement:{lang:''},body:{},createTreeWalker(){let i=0;return {nextNode:()=>nodes[i++]||null};},querySelectorAll:()=>[element],querySelector:()=>meta,getElementById:()=>button};
-applyLanguage(doc);assert.equal(doc.documentElement.lang,'en');assert.equal(nodes[0].nodeValue,' Help ');assert.equal(nodes[1].nodeValue,'Page aspect ratio');assert.equal(nodes[2].nodeValue,'物種／分群');assert.equal(nodes[3].nodeValue,'來源列');assert.equal(attrs['aria-label'],'Map settings');assert.equal(button.textContent,'中文');
-setLanguage('zh-Hant',storage);applyLanguage(doc);assert.equal(nodes[0].nodeValue,' 使用說明 ');assert.equal(nodes[1].nodeValue,'畫面比例');assert.equal(attrs['aria-label'],'地圖設定');assert.equal(button.textContent,'EN');
+applyLanguage(doc);assert.equal(doc.documentElement.lang,'en');assert.equal(nodes[0].nodeValue,' Help ');assert.equal(nodes[1].nodeValue,'Page aspect ratio');assert.equal(nodes[2].nodeValue,'物種／分群');assert.equal(nodes[3].nodeValue,'來源列');assert.equal(attrs['aria-label'],'Map settings');assert.equal(button.textContent,'中文');assert.equal(doc.title,'SPTopo – Free Biodiversity Occurrence Mapping Tool');assert.match(meta.content,/species occurrence maps/);
+setLanguage('zh-Hant',storage);applyLanguage(doc);assert.equal(nodes[0].nodeValue,' 使用說明 ');assert.equal(nodes[1].nodeValue,'畫面比例');assert.equal(attrs['aria-label'],'地圖設定');assert.equal(button.textContent,'EN');assert.match(doc.title,/生物多樣性與物種分布製圖/);assert.match(meta.content,/免費/);
 
 const html=fs.readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
 assert.match(html,/<span id="languageLabel" data-user-content lang="en">🌐 Language<\/span>/,'Language discovery label stays recognizable in every UI language');
 assert.match(html,/<label[^>]*for="languageSelect"/);assert.match(html,/id="languageSelect" aria-labelledby="languageLabel"/);
-const translatableHtml=html.replace(/<ul data-user-content>[\s\S]*?<\/ul>/,'').replace(/<p class="author-links" data-user-content>[\s\S]*?<\/p>/,'').replace(/<span id="languageLabel"[^>]*>[\s\S]*?<\/span>/,'').replace(/<select[^>]*id="languageSelect"[\s\S]*?<\/select>/,'');
+const translatableHtml=html.replace(/<head>[\s\S]*?<\/head>/,'').replace(/<ul data-user-content>[\s\S]*?<\/ul>/,'').replace(/<p class="author-links" data-user-content>[\s\S]*?<\/p>/,'').replace(/<span id="languageLabel"[^>]*>[\s\S]*?<\/span>/,'').replace(/<select[^>]*id="languageSelect"[\s\S]*?<\/select>/,'');
 const copy=[...translatableHtml.matchAll(/>([^<>]*[\u3400-\u9fff][^<>]*)</g)].map(m=>m[1].trim());
 const attributes=[...html.matchAll(/(?:aria-label|title|placeholder)="([^"]*[\u3400-\u9fff][^"]*)"/g)].map(m=>m[1]);
 for(const value of new Set([...copy,...attributes]))assert.ok(!/[\u3400-\u9fff]/.test(t(value,'en')),'Untranslated UI copy: '+value);
@@ -40,7 +40,7 @@ for(const [lang,pack] of Object.entries(LOCALE_TEXT)){
  assert.notEqual(t('匯出地圖',lang),'Export map');assert.notEqual(t('海拔分布',lang),'Elevation distribution');
  assert.equal(t('Taxon alpha',lang),'Taxon alpha');assert.match(tx('color',{group:'Taxon alpha'},lang),/Taxon alpha/);
  setLanguage(lang,storage);assert.equal(readLanguage(storage),lang);applyLanguage(doc);assert.equal(doc.documentElement.dir,lang==='ar'?'rtl':'ltr');
- assert.equal(nodes[4].nodeValue,t('MAP STUDIO',lang));assert.equal(attrs.placeholder,t('留空使用預設標題',lang));assert.equal(meta.content,t('上傳 CSV，製作全球地形與物種分布圖，支援共域圓餅及 PNG、SVG、PDF 匯出。',lang));
+ assert.equal(nodes[4].nodeValue,t('MAP STUDIO',lang));assert.equal(attrs.placeholder,t('留空使用預設標題',lang));assert.equal(meta.content,t('上傳 CSV，製作全球地形與物種分布圖，支援共域圓餅及 PNG、SVG、PDF 匯出。',lang)+' Biodiversity occurrence mapping and reproducible R scripts.');assert.ok(doc.title.includes('Biodiversity Occurrence Mapping'));
  const row=t('第 9 列欄位數與標題不同；含逗號的文字需加雙引號。',lang),terrain=t('海拔 4/5 · DEM z8（依範圍調整） · 1 張載入失敗',lang);
  assert.match(row,/9/);assert.notEqual(row,t('第 9 列欄位數與標題不同；含逗號的文字需加雙引號。','en'));assert.match(terrain,/4\/5/);assert.notEqual(terrain,t('海拔 4/5 · DEM z8（依範圍調整） · 1 張載入失敗','en'));
  assert.match(t('圖檔為 5906 × 23624 px，請降低匯出寬度後再試。',lang),/5906 × 23624/);
