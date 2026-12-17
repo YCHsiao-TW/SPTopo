@@ -8,7 +8,7 @@ import {LANGUAGES,LOCALE_TEXT} from './locale-core.mjs';
 import {ZH_HANS} from './zh-hans.mjs';
 export {LANGUAGES};
 // English headings and low-level errors are canonicalized before localization.
-export const STATIC_COPY={'CSV files only.':'僅接受 CSV 檔案。','Save the file as UTF-8 CSV and try again.':'請另存為 UTF-8 CSV 後重新匯入。','MAP STUDIO':'地圖工作室','EXPORT YOUR MAP':'匯出你的地圖','DISTRIBUTION / WORLD':'全球分布','ELEVATION DISTRIBUTION':'海拔分布','FIELD NOTES / 01':'操作筆記 / 01','LEGEND STUDIO':'圖例工作站','Invalid elevation bands':'海拔分帶設定錯誤。','Invalid elevation analysis':'海拔分析設定錯誤。'};
+export const STATIC_COPY={'Upload CSV records, map global biodiversity on terrain up to 9000 m, and export PNG, SVG or PDF.':'上傳 CSV，製作全球地形與物種分布圖，支援共域圓餅及 PNG、SVG、PDF 匯出。','CSV files only.':'僅接受 CSV 檔案。','Save the file as UTF-8 CSV and try again.':'請另存為 UTF-8 CSV 後重新匯入。','MAP STUDIO':'地圖工作室','EXPORT YOUR MAP':'匯出你的地圖','DISTRIBUTION / WORLD':'全球分布','ELEVATION DISTRIBUTION':'海拔分布','FIELD NOTES / 01':'操作筆記 / 01','LEGEND STUDIO':'圖例工作站','Invalid elevation bands':'海拔分帶設定錯誤。','Invalid elevation analysis':'海拔分析設定錯誤。'};
 // Application-owned copy only. Imported taxon names, columns and records are never translated.
 export const TEXT={...GUIDE_TEXT,...WORKFLOW_TEXT,
  '僅接受 CSV 檔案。':'CSV files only.','請另存為 UTF-8 CSV 後重新匯入。':'Save the file as UTF-8 CSV and try again.',
