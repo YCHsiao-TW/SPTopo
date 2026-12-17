@@ -26,13 +26,21 @@ setLanguage('zh-Hant',storage);applyLanguage(doc);assert.equal(nodes[0].nodeValu
 const html=fs.readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
 assert.match(html,/<span id="languageLabel" data-user-content lang="en">🌐 Language<\/span>/,'Language discovery label stays recognizable in every UI language');
 assert.match(html,/<label[^>]*for="languageSelect"/);assert.match(html,/id="languageSelect" aria-labelledby="languageLabel"/);
-const translatableHtml=html.replace(/<head>[\s\S]*?<\/head>/,'').replace(/<ul data-user-content>[\s\S]*?<\/ul>/,'').replace(/<p class="author-links" data-user-content>[\s\S]*?<\/p>/,'').replace(/<span id="languageLabel"[^>]*>[\s\S]*?<\/span>/,'').replace(/<select[^>]*id="languageSelect"[\s\S]*?<\/select>/,'');
+const translatableHtml=html.replace(/<p[^>]*data-user-content[^>]*>[\s\S]*?<\/p>/g,'').replace(/<a data-user-content[^>]*>[\s\S]*?<\/a>/g,'').replace(/<head>[\s\S]*?<\/head>/,'').replace(/<ul data-user-content>[\s\S]*?<\/ul>/,'').replace(/<p class="author-links" data-user-content>[\s\S]*?<\/p>/,'').replace(/<span id="languageLabel"[^>]*>[\s\S]*?<\/span>/,'').replace(/<select[^>]*id="languageSelect"[\s\S]*?<\/select>/,'');
 const copy=[...translatableHtml.matchAll(/>([^<>]*[\u3400-\u9fff][^<>]*)</g)].map(m=>m[1].trim());
 const attributes=[...html.matchAll(/(?:aria-label|title|placeholder)="([^"]*[\u3400-\u9fff][^"]*)"/g)].map(m=>m[1]);
 for(const value of new Set([...copy,...attributes]))assert.ok(!/[\u3400-\u9fff]/.test(t(value,'en')),'Untranslated UI copy: '+value);
 const technical=/^(?:SPTopo|UTF-8|EN|i|SVG|PNG|PDF|WGS84 · EPSG:3857|Natural Earth(?: Admin (?:0 Countries 5\.1\.1|1))?|Mapzen \/ AWS Terrain Tiles|[\d., ×（）():%\s-]+(?:cm|px)[（）()\s]*)$/;
 for(const value of [...translatableHtml.matchAll(/>([^<>]+)</g)].map(m=>m[1].trim()).filter(s=>/[A-Za-z]/.test(s)&&!/[\u3400-\u9fff]/.test(s)&&!technical.test(s)))assert.ok(Object.hasOwn(STATIC_COPY,value)||Object.hasOwn(TEXT,value),'Unregistered English heading: '+value);
 assert.equal(Object.keys(LANGUAGES).length,11);
+assert.match(html,/id="infoBtn">使用說明與引用/);
+assert.match(html,/id="infoDialog" aria-labelledby="guideTitle"/);
+assert.doesNotMatch(html,/href="\.\/(?:about|cite)\.html"/);
+for(const id of ['guideTitle','guideCitation','guideProject','guideSources','guidePaperCitation','guideSoftwareCitation','copyPaperCitation','copySoftwareCitation','jumpGuideCitation'])assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);
+for(const [name,hash] of [['about','guide'],['cite','citation']])assert.match(fs.readFileSync(new URL('../dist/'+name+'.html',import.meta.url),'utf8'),new RegExp('url=\\./#'+hash));
+for(const lang of Object.keys(LANGUAGES)){setLanguage(lang,storage);for(const key of ['使用說明與引用','關於 SPTopo','如何引用','複製引用','引用已複製。','專案資訊'])assert.ok(t(key,lang));}
+
+
 const englishKeys=[...new Set([...Object.values(TEXT),...Object.values(MESSAGES).map(p=>p[1])])],placeholders=s=>[...s.matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort();
 for(const [lang,pack] of Object.entries(LOCALE_TEXT)){
  for(const key of englishKeys){assert.ok(Object.hasOwn(pack,key.trim()),lang+' missing copy: '+key);assert.deepEqual(placeholders(pack[key.trim()]),placeholders(key),lang+' placeholder mismatch: '+key);}

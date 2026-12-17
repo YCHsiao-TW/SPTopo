@@ -1,6 +1,7 @@
+import {GUIDE_HANS} from './locale-guide.mjs';
 import {WORKFLOW_HANS} from './locale-workflow.mjs';
 // Generated from application-owned copy using OpenCC t2s.
-export const ZH_HANS={...WORKFLOW_HANS,
+export const ZH_HANS={...GUIDE_HANS,...WORKFLOW_HANS,
  "地形與水文圖層": "地形与水文图层",
  "河川、湖泊與水庫": "河流、湖泊与水库",
  "淡水圖例": "淡水图例",
