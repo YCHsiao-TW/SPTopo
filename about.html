@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About SPTopo – Biodiversity occurrence mapping</title>
+<meta name="description" content="Learn how SPTopo maps biodiversity occurrences, elevation distributions and marine and terrestrial topography with reproducible R scripts.">
+<link rel="canonical" href="https://ychsiao-tw.github.io/SPTopo/about.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SPTopo">
+<meta property="og:title" content="About SPTopo – Biodiversity occurrence mapping">
+<meta property="og:description" content="Learn how SPTopo maps biodiversity occurrences, elevation distributions and marine and terrestrial topography with reproducible R scripts.">
+<meta property="og:url" content="https://ychsiao-tw.github.io/SPTopo/about.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+<style>
+:root{color-scheme:light;--ink:#203b31;--muted:#4e6259;--line:#d8e3db;--accent:#244c3e}
+*{box-sizing:border-box}body{margin:0;background:#f7f9f6;color:var(--ink);font:1rem/1.68 system-ui,-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+a{color:#1b5745;text-underline-offset:.18em}a:focus-visible{outline:3px solid #ba8c36;outline-offset:3px}
+header{background:#fff;border-bottom:1px solid var(--line)}nav{max-width:1000px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem;padding:1rem 1.5rem}nav .brand{font-weight:800;letter-spacing:.02em;font-size:1.25rem;margin-right:auto;text-decoration:none}
+main{max-width:1000px;margin:auto;padding:2.5rem 1.5rem 4rem}h1{font-size:clamp(2rem,5vw,3.65rem);line-height:1.1;letter-spacing:-.04em;margin:.3rem 0 1rem;max-width:850px}h2{font-size:1.5rem;line-height:1.25;margin:2.5rem 0 .8rem}h3{font-size:1.14rem;margin:0 0 .45rem}
+.lead{font-size:1.15rem;max-width:740px;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.5rem 0 2rem}.button{display:inline-block;background:var(--accent);color:white;padding:.65rem 1rem;border-radius:.45rem;text-decoration:none;font-weight:650}.button.alt{background:white;color:var(--accent);border:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1rem}.item,.citation{padding:1.25rem;background:white;border:1px solid var(--line);border-radius:.6rem}.item p{margin:0}.muted{color:var(--muted)}li+li{margin-top:.45rem}code{background:#e8eee9;padding:.08rem .25rem;border-radius:.2rem;overflow-wrap:anywhere}footer{border-top:1px solid var(--line);padding-top:1.25rem;margin-top:3rem;color:var(--muted);font-size:.9rem}p{overflow-wrap:anywhere}
+</style>
+</head><body>
+<header><nav aria-label="Main navigation"><a class="brand" href="./">SPTopo</a><a href="./">Map workspace</a><a href="./about.html">About</a><a href="./cite.html">Citation</a><a href="https://github.com/YCHsiao-TW/SPTopo">GitHub</a></nav></header><main><h1>Mapping biodiversity with geographic context</h1>
+<p class="lead">SPTopo is a free, browser-based bio-topographic mapping application for visualizing species occurrence records. Create scientific distribution figures without installing GIS software, then reproduce and refine maps in R.</p>
+<div class="actions"><a class="button" href="./">Open map workspace</a><a class="button alt" href="https://doi.org/10.3897/arphapreprints.e226149">Read the preprint</a></div>
+<h2>What you can do</h2>
+<div class="cards">
+<section class="item"><h3>Land and ocean maps</h3><p>Plot CSV coordinates with relief shading, terrestrial elevation (0–9,000 m), ocean bathymetry (0–11,000 m) and optional geographic layers.</p></section>
+<section class="item"><h3>Elevation distributions</h3><p>Use field elevations or explicitly sample a digital elevation model (DEM). Compare values and display taxon-specific boxplots, jittered observations and sample sizes.</p></section>
+<section class="item"><h3>Spatial co-occurrence</h3><p>Group rounded coordinates and use presence-based or record-count pie symbols at shared sites; choose taxon colors and marker shapes.</p></section>
+<section class="item"><h3>Scientific figure preparation</h3><p>Customize extent, projection, legends, scale bars and page layout. Export PNG, SVG and PDF or batch maps for individual taxa.</p></section>
+<section class="item"><h3>Reproducible R workflow</h3><p>Download R scripts, configuration, occurrence records and geographic assets for local reproduction and further figure editing.</p></section>
+<section class="item"><h3>Accessible workflows</h3><p>Import and inspect occurrence tables, select taxa, save projects, and work in eleven interface languages.</p></section>
+</div>
+<h2>Quick start</h2><ol><li>Import a UTF-8 CSV containing longitude and latitude in WGS 84 decimal degrees (EPSG:4326), with an optional taxon or group column.</li><li>Check excluded rows and choose the taxa and geographic extent to display.</li><li>Adjust basemap, symbols and legends. Explore the elevation distribution view when relevant.</li><li>Export your figures or download the R map bundle; retain the source-data credits and software version.</li></ol>
+<h2>Research examples</h2><p>The preprint demonstrates a simulated Taiwan dataset (45 occurrence records, three taxa, 39 unique localities) and a simulated Pacific marine dataset (eight localities, three taxa). Its four figures show the terrestrial map, marine map, elevation distributions and R reproduction. These are workflow demonstrations, not real species observations.</p><p><a href="https://doi.org/10.3897/arphapreprints.e226149">View the figures and supplementary materials in the preprint</a>.</p>
+<h2>Scope and reproducibility</h2><p>SPTopo supports descriptive mapping and figure preparation rather than species distribution modelling or ecological niche modelling. Occurrence symbols do not imply true absence, abundance or simultaneous occurrence. DEM values are estimates, not field measurements. Geographic coverage, source accuracy and available layers vary by software version. The documented research release uses WGS 84 inputs, Web Mercator, Equal Earth and Robinson projections, with geographic layers bounded by approximately ±85° latitude.</p>
+<p>Imported CSV tables are processed in the browser. Online geographic layers and elevation estimates can request upstream tiles. R bundles can be used offline once dependencies and the required geographic assets are locally available; some edits to the extent or projection may require additional assets.</p>
+<h2>Authors and citation</h2><p>Yu-Chun Hsiao (Department of Life Sciences, National Chung Hsing University, Taiwan) and Fang-Shuo Hu (Natural History Museum Denmark, University of Copenhagen, Denmark).</p><div class="citation"><strong>SPTopo: A browser-based web application for visualizing biodiversity occurrence data for everyone</strong><p>Hsiao, Y.-C. &amp; Hu, F.-S. (2026). ARPHA Preprints, e226149. Posted 4 December 2026; not peer reviewed.</p><a href="https://doi.org/10.3897/arphapreprints.e226149">doi:10.3897/arphapreprints.e226149</a> · <a href="./cite.html">Citation and software archive</a></div><footer>SPTopo · Open-source research software · <a href="https://github.com/YCHsiao-TW/SPTopo/blob/main/LICENSE">MIT source-code license</a> · <a href="https://github.com/YCHsiao-TW/SPTopo/blob/main/THIRD_PARTY_NOTICES.md">Data attribution</a></footer></main></body></html>
