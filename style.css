@@ -74,3 +74,25 @@ html:not([lang^=zh]) .check-grid{grid-template-columns:1fr}html:not([lang^=zh]) 
 .legend-name-preview:empty{display:none}
 
 .csv-encoding-hint{display:block;margin-block-start:.25rem;color:#4b624c;font-size:.75rem;font-weight:600;text-align:center}
+
+/* Consolidated project guide: readable text and one accessible modal. */
+#infoDialog{max-width:760px}
+#infoDialog .guide-heading{gap:12px;position:sticky;top:-1px;background:var(--paper);z-index:1;padding-bottom:8px;border-bottom:1px solid var(--line)}
+#infoDialog .guide-heading h2{margin:0;font-size:clamp(19px,3.5vw,25px)}
+#infoDialog h3{font-size:18px;margin:22px 0 8px}
+#infoDialog p,#infoDialog li{font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+#infoDialog .help-topic>summary{font-size:14px}
+#infoDialog .guide-citation-card{border:1px solid var(--line);border-radius:8px;padding:14px;margin:12px 0}
+#infoDialog h4{margin:0 0 8px;font-size:15px}
+#infoDialog .guide-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#infoDialog a{color:var(--green);text-underline-offset:2px}
+#infoDialog #guideCopyStatus:empty{display:none}
+#infoDialog #guideCopyStatus{color:var(--green)}
+#infoDialog [dir=ltr]{text-align:left}
+
+#infoDialog .guide-jumps{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+#infoDialog :is(.help-topic,#guideUsage,#guideCitation,#guideProject){scroll-margin-top:62px}
+#infoDialog .author-links{display:flex;flex-wrap:wrap;gap:8px}
+#infoDialog .guide-heading{top:-28px;padding:12px 0;background:var(--paper)}
+#infoDialog :is(.help-topic,#guideUsage,#guideCitation,#guideProject){scroll-margin-top:88px}
+@media(max-width:600px){#infoDialog .guide-heading{top:-21px}}

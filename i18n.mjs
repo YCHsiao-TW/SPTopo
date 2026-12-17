@@ -1,3 +1,4 @@
+import {GUIDE_TEXT} from './locale-guide.mjs';
 import {WORKFLOW_TEXT,WORKFLOW_MESSAGES} from './locale-workflow.mjs';
 import {DETAIL_TEXT,DETAIL_MESSAGES} from './locale-detail.mjs';
 import {BASEMAP_TEXT,BASEMAP_MESSAGES} from './locale-basemap.mjs';
@@ -9,7 +10,7 @@ export {LANGUAGES};
 // English headings and low-level errors are canonicalized before localization.
 export const STATIC_COPY={'CSV files only.':'僅接受 CSV 檔案。','Save the file as UTF-8 CSV and try again.':'請另存為 UTF-8 CSV 後重新匯入。','MAP STUDIO':'地圖工作室','EXPORT YOUR MAP':'匯出你的地圖','DISTRIBUTION / WORLD':'全球分布','ELEVATION DISTRIBUTION':'海拔分布','FIELD NOTES / 01':'操作筆記 / 01','LEGEND STUDIO':'圖例工作站','Invalid elevation bands':'海拔分帶設定錯誤。','Invalid elevation analysis':'海拔分析設定錯誤。'};
 // Application-owned copy only. Imported taxon names, columns and records are never translated.
-export const TEXT={...WORKFLOW_TEXT,
+export const TEXT={...GUIDE_TEXT,...WORKFLOW_TEXT,
  '僅接受 CSV 檔案。':'CSV files only.','請另存為 UTF-8 CSV 後重新匯入。':'Save the file as UTF-8 CSV and try again.',
  '地圖標示與圖層':'Map labels and layers','地形設定':'Terrain settings','進階資料設定':'Advanced data settings','進階點位設定':'Advanced point settings','進階圖例設定':'Advanced legend settings',
  ...WORLD_TEXT,...CODEGEN_TEXT,...BASEMAP_TEXT,...DETAIL_TEXT,

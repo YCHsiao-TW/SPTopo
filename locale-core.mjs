@@ -1,3 +1,4 @@
+import {GUIDE_LOCALES} from './locale-guide.mjs';
 import {WORKFLOW_LOCALES} from './locale-workflow.mjs';
 import {DETAIL_LOCALES} from './locale-detail.mjs';
 import {BASEMAP_LOCALES} from './locale-basemap.mjs';
@@ -90,3 +91,5 @@ Advanced legend settings|Configuración avanzada de leyenda|Paramètres avancés
 for(const row of compactRows.trim().split("\n")){const parts=row.split("|");["es","fr","de","ja","ko","ru","ar","hi"].forEach((lang,i)=>LOCALE_TEXT[lang][parts[0]]=parts[i+1]);}
 
 for(const [lang,pack] of Object.entries(WORKFLOW_LOCALES))Object.assign(LOCALE_TEXT[lang],pack);
+
+for(const [lang,pack] of Object.entries(GUIDE_LOCALES))Object.assign(LOCALE_TEXT[lang],pack);
