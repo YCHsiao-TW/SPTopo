@@ -5,9 +5,9 @@ import {LANGUAGES,LOCALE_TEXT} from '../dist/locale-core.mjs';
 import {ZH_HANS} from '../dist/zh-hans.mjs';
 
 const values=new Map(),storage={getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v)};
-assert.equal(readLanguage(storage),'zh-Hant');setLanguage('en',storage);assert.equal(readLanguage(storage),'en');assert.equal(getLanguage(),'en');
+assert.equal(readLanguage(storage),'en');setLanguage('en',storage);assert.equal(readLanguage(storage),'en');assert.equal(getLanguage(),'en');
 const blocked={getItem(){throw Error('blocked');},setItem(){throw Error('blocked');}};
-assert.equal(readLanguage(blocked),'zh-Hant');assert.doesNotThrow(()=>setLanguage('en',blocked));
+assert.equal(readLanguage(blocked),'en');assert.doesNotThrow(()=>setLanguage('en',blocked));
 assert.equal(t('匯出地圖'),'Export map');assert.equal(t('來源列'),'Source row');assert.equal(tx('color',{group:'泉字雲斑蛛'}),'Color for 泉字雲斑蛛');
 assert.equal(t('缺少座標'),'Missing coordinates');assert.ok(t('第 9 列欄位數與標題不同；含逗號的文字需加雙引號。').startsWith('Row 9'));
 assert.equal(t('海拔 4/5 · DEM z8（依範圍調整） · 1 張載入失敗'),'Elevation 4/5 · DEM z8 (adjusted to extent) · 1 failed');
@@ -20,7 +20,7 @@ const nodes=[node(' 使用說明 '),node('畫面比例'),node('物種／分群',
 const attrs={'aria-label':'地圖設定',placeholder:'留空使用預設標題'};const element={closest:()=>null,hasAttribute:k=>k in attrs,getAttribute:k=>attrs[k],setAttribute:(k,v)=>attrs[k]=v};
 const button={textContent:'EN',setAttribute(){}},meta={content:''};
 const doc={documentElement:{lang:''},body:{},createTreeWalker(){let i=0;return {nextNode:()=>nodes[i++]||null};},querySelectorAll:()=>[element],querySelector:()=>meta,getElementById:()=>button};
-applyLanguage(doc);assert.equal(doc.documentElement.lang,'en');assert.equal(nodes[0].nodeValue,' Help ');assert.equal(nodes[1].nodeValue,'Page aspect ratio');assert.equal(nodes[2].nodeValue,'物種／分群');assert.equal(nodes[3].nodeValue,'來源列');assert.equal(attrs['aria-label'],'Map settings');assert.equal(button.textContent,'中文');assert.equal(doc.title,'SPTopo – Free Biodiversity Occurrence Mapping Tool');assert.match(meta.content,/species occurrence maps/);
+applyLanguage(doc);assert.equal(doc.documentElement.lang,'en');assert.equal(nodes[0].nodeValue,' Help ');assert.equal(nodes[1].nodeValue,'Page aspect ratio');assert.equal(nodes[2].nodeValue,'物種／分群');assert.equal(nodes[3].nodeValue,'來源列');assert.equal(attrs['aria-label'],'Map settings');assert.equal(button.textContent,'中文');assert.equal(doc.title,'SPTopo – Free Species Distribution Mapping Tool');assert.match(meta.content,/species occurrence maps/);
 setLanguage('zh-Hant',storage);applyLanguage(doc);assert.equal(nodes[0].nodeValue,' 使用說明 ');assert.equal(nodes[1].nodeValue,'畫面比例');assert.equal(attrs['aria-label'],'地圖設定');assert.equal(button.textContent,'EN');assert.match(doc.title,/生物多樣性與物種分布製圖/);assert.match(meta.content,/免費/);
 
 const html=fs.readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
