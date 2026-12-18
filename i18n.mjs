@@ -360,10 +360,40 @@ function dynamicTranslation(text,lang){let m;
 }
 const originalText=new WeakMap(),originalAttrs=new WeakMap();
 const ignored='[data-user-content],#analysisPlot,#legendHandles,#legendEditTaxon,#groupList,#tableHead,#tableBody,#tooltip,#fileLabel,#lonCol,#latCol,#groupCol,#analysisColumn,#languageSelect,script,style';
+// The initial HTML is English. Keep the source keys in the same WeakMaps
+// used by applyLanguage, before the app creates dynamic or user-owned nodes.
+function rememberEnglishDefaults(doc){
+ const keys=new Map(Object.entries(TEXT).map(([key,en])=>[en.trim(),key]));
+ function source(raw,el){
+  const en=raw.trim();
+  let key=keys.get(en);
+  // Distinct source strings share these English translations.
+  if(en==='Fit selected records')key=el.id==='fitBtn'?'定位目前點位':'依目前點位';
+  if(en==='Elevation distribution')key=el.id==='analysisPlot'?'物種海拔分布圖':el.id==='elevationTab'?'海拔分布':'物種海拔分布';
+  return key ? raw.replace(TEXT[key] || en,()=>key) : raw;
+ }
+ const walker=doc.createTreeWalker(doc.body,4);
+ let node;
+ while((node=walker.nextNode())){
+  const el=node.parentElement;
+  if(!el||el.closest(ignored))continue;
+  const raw=source(node.nodeValue,el);
+  if(raw!==node.nodeValue)originalText.set(node,raw);
+ }
+ for(const el of doc.querySelectorAll('[aria-label],[title],[placeholder]')){
+  if(el.closest(ignored)&&!['languageSelect','analysisPlot','codePreview'].includes(el.id))continue;
+  const attrs={};
+  for(const key of ['aria-label','title','placeholder']){
+   if(el.hasAttribute(key))attrs[key]=source(el.getAttribute(key),el);
+  }
+  originalAttrs.set(el,attrs);
+ }
+}
+if(globalThis.document?.body)rememberEnglishDefaults(document);
 export function applyLanguage(root=document){
  const doc=root.ownerDocument||root;doc.documentElement.lang=language;doc.documentElement.dir=language==='ar'?'rtl':'ltr';
  const walker=doc.createTreeWalker(root.body||root,4);let node;
  while((node=walker.nextNode())){if(node.parentElement?.closest(ignored))continue;const raw=originalText.get(node)??node.nodeValue,trim=raw.trim();if(!originalText.has(node))originalText.set(node,raw);if(Object.hasOwn(TEXT,trim)||Object.hasOwn(STATIC_COPY,trim))node.nodeValue=raw.replace(trim,t(trim));}
- for(const el of root.querySelectorAll('[aria-label],[title],[placeholder]')){if(el.closest(ignored)&&!['languageSelect','analysisPlot'].includes(el.id))continue;let attrs=originalAttrs.get(el);if(!attrs){attrs={};for(const key of ['aria-label','title','placeholder'])if(el.hasAttribute(key))attrs[key]=el.getAttribute(key);originalAttrs.set(el,attrs);}for(const [key,value] of Object.entries(attrs))el.setAttribute(key,t(value));}
+ for(const el of root.querySelectorAll('[aria-label],[title],[placeholder]')){if(el.closest(ignored)&&!['languageSelect','analysisPlot','codePreview'].includes(el.id))continue;let attrs=originalAttrs.get(el);if(!attrs){attrs={};for(const key of ['aria-label','title','placeholder'])if(el.hasAttribute(key))attrs[key]=el.getAttribute(key);originalAttrs.set(el,attrs);}for(const [key,value] of Object.entries(attrs))el.setAttribute(key,t(value));}
  doc.title=language==='zh-Hant'?'SPTopo｜生物多樣性與物種分布製圖 · Biodiversity Occurrence Mapping':language==='en'?'SPTopo – Free Species Distribution Mapping Tool':t('SPTopo｜全球互動製圖')+' · Biodiversity Occurrence Mapping';const description=doc.querySelector('meta[name=description]');if(description)description.content=language==='zh-Hant'?'免費的全球生物地形製圖工具。 Create species occurrence maps with topography, bathymetry, elevation summaries and reproducible R scripts.':language==='en'?'Create species occurrence maps from CSV coordinates with global terrain and ocean depth. Export PNG, SVG or PDF maps and reproducible R scripts with SPTopo.':t('上傳 CSV，製作全球地形與物種分布圖，支援共域圓餅及 PNG、SVG、PDF 匯出。')+' Biodiversity occurrence mapping and reproducible R scripts.';const select=doc.getElementById('languageSelect');if(select)select.value=language;const button=doc.getElementById('languageBtn');if(button){button.textContent=language==='en'?'中文':'EN';button.setAttribute('aria-label',language==='en'?'切換為繁體中文':'Switch to English');button.title=language==='en'?'繁體中文':'English';button.setAttribute('aria-pressed',String(language==='en'));}
 }
